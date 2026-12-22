@@ -51,14 +51,6 @@ binomial case n = 20, p = 0.35 (mean 7, variance 4.55).
 [SDAV_REPORT_SHASHANK.pdf](SDAV_REPORT_SHASHANK.pdf) covers the eight lab programs and five case studies.
 The notebooks for Programs 1, 2 and 4 to 8 are in `notebooks/`.
 
-## Normal and Exponential app (Program 3)
-
-`normal_exponential_app/` holds the web app for the Normal and Exponential distributions and the
-Central Limit Theorem. Open `normal_exponential_app/index.html` in a browser; nothing needs installing.
-
-This app was built as group work and is also available at
-[Eshhn/probability-distributions](https://github.com/Eshhn/probability-distributions).
-
 ## Case studies
 
 Run the notebooks from inside `case_studies/` so that they can find the `data/` folder. They need
@@ -86,5 +78,4 @@ js/app.js               hash-based navigation between pages
 tests/                  Node tests for the formulas
 notebooks/              lab program notebooks
 case_studies/           case study notebooks and their data
-normal_exponential_app/ Normal, Exponential and CLT web app
 ```
