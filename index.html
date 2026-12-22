@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Discrete Probability Distributions</title>
+  <title>Probability Distributions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -13,8 +13,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#home">
-        <span class="mark">DPD&reg;</span>
-        <span class="brand-name">Discrete Probability Distributions</span>
+        <span class="mark">PD&reg;</span>
+        <span class="brand-name">Probability Distributions</span>
         <span class="scope">AIML Lab / Rev 3.0</span>
       </a>
       <nav aria-label="Distributions">
@@ -22,6 +22,9 @@
         <a href="#binomial" data-page="binomial">Binomial</a>
         <a href="#poisson" data-page="poisson">Poisson</a>
         <a href="#geometric" data-page="geometric">Geometric</a>
+        <a href="#normal" data-page="normal">Normal</a>
+        <a href="#exponential" data-page="exponential">Exponential</a>
+        <a href="#clt" data-page="clt">CLT</a>
       </nav>
     </div>
     <div class="hazard" aria-hidden="true"></div>
@@ -32,8 +35,8 @@
     <section id="page-home" class="page">
       <div class="title-row">
         <p class="meta">Unit / D-00 &nbsp;/// Index</p>
-        <h1>Discrete probability distributions</h1>
-        <p class="subline">Compute probabilities, summary statistics and the probability mass function for three common distributions.</p>
+        <h1>Probability distributions</h1>
+        <p class="subline">Compute probabilities and summary statistics for three discrete and two continuous distributions, and simulate the Central Limit Theorem.</p>
         <dl class="byline">
           <div><dt>Prepared by</dt><dd>Shashank P</dd></div>
           <div><dt>Course</dt><dd>AIML Laboratory</dd></div>
@@ -65,6 +68,30 @@
           <p>Number of trials up to and including the first success, with success probability <var>p</var>.</p>
           <span class="dist-action">Open &gt;&gt;&gt;</span>
         </a>
+        <a class="dist" href="#normal">
+          <span class="dist-unit">C-01</span>
+          <span class="dist-glyph">N</span>
+          <h2>Normal</h2>
+          <p class="notation"><var>X</var> ~ N(<var>&mu;</var>, <var>&sigma;</var>&sup2;)</p>
+          <p>Bell-shaped measurements, such as shaft diameters in quality control.</p>
+          <span class="dist-action">Open &gt;&gt;&gt;</span>
+        </a>
+        <a class="dist" href="#exponential">
+          <span class="dist-unit">C-02</span>
+          <span class="dist-glyph">E</span>
+          <h2>Exponential</h2>
+          <p class="notation"><var>T</var> ~ Exp(<var>&lambda;</var>)</p>
+          <p>Waiting time between events that arrive at a constant average rate <var>&lambda;</var>.</p>
+          <span class="dist-action">Open &gt;&gt;&gt;</span>
+        </a>
+        <a class="dist" href="#clt">
+          <span class="dist-unit">C-03</span>
+          <span class="dist-glyph">C</span>
+          <h2>Central limit</h2>
+          <p class="notation">X&#772; &asymp; N(<var>&mu;</var>, <var>&sigma;</var>&sup2;/<var>n</var>)</p>
+          <p>Simulated sample means from a skewed population approach a Normal curve.</p>
+          <span class="dist-action">Open &gt;&gt;&gt;</span>
+        </a>
       </div>
     </section>
 
@@ -72,11 +99,19 @@
     <section id="page-binomial" class="page"></section>
     <section id="page-poisson" class="page"></section>
     <section id="page-geometric" class="page"></section>
+
+    <!-- Filled in by js/cont-page.js from the configs in js/cont-pages.js -->
+    <section id="page-normal" class="page"></section>
+    <section id="page-exponential" class="page"></section>
+    <section id="page-clt" class="page"></section>
   </main>
 
   <script src="js/distributions.js"></script>
   <script src="js/dist-page.js"></script>
   <script src="js/pages.js"></script>
+  <script src="js/continuous.js"></script>
+  <script src="js/cont-page.js"></script>
+  <script src="js/cont-pages.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -98,7 +98,7 @@ nav { display: flex; border-left: var(--hair); }
 nav a {
   display: flex;
   align-items: center;
-  padding: 0 18px;
+  padding: 0 12px;
   text-decoration: none;
   border-right: var(--hair);
   transition: background-color 80ms, color 80ms;
@@ -204,6 +204,8 @@ h1 {
   transition: background-color 80ms, color 80ms;
 }
 .dist + .dist { border-left: var(--rule); }
+.dist:nth-child(3n + 1) { border-left: none; }
+.dist:nth-child(n + 4) { border-top: var(--rule); }
 .dist-unit { color: var(--red); }
 .dist-glyph {
   font-family: var(--macro);
@@ -311,6 +313,10 @@ h1 {
 .chart svg { display: block; width: 100%; height: auto; }
 .chart text { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
+/* Continuous pages: full-width density chart with a one-line reading. */
+.cont-chart { border-top: none; }
+.reading { margin-top: 14px; padding-top: 14px; border-top: var(--hair); font-size: 16px; }
+
 /* ---------- Table ---------- */
 .table-panel { display: flex; flex-direction: column; padding-bottom: 0; }
 .table-scroll { position: relative; flex: 1; min-height: 240px; margin: 0 calc(-1 * var(--pad)); }
@@ -330,6 +336,7 @@ h1 {
 .pmf tr.selected td { background: var(--red); color: var(--paper); font-weight: 700; border-color: var(--red); }
 
 /* ---------- Tablet and phone ---------- */
+@media (max-width: 1160px) { .scope { display: none; } }
 @media (max-width: 960px) {
   .grid.top, .grid.bottom, .results { grid-template-columns: 1fr; }
   .grid.top > .panel { border-right: var(--rule); border-bottom: none; }

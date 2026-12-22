@@ -1,6 +1,6 @@
 // Simple hash-based navigation between pages.
 (function () {
-  const pages = ["home", "binomial", "poisson", "geometric"];
+  const pages = ["home", "binomial", "poisson", "geometric", "normal", "exponential", "clt"];
 
   function show() {
     let name = location.hash.replace("#", "");
