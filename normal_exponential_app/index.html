@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discrete Probability Distributions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Discrete &amp; Continuous Probability Distributions</h1>
+      </div>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-link active" data-route="home">Home</button>
+          <button type="button" class="nav-link" data-route="binomial">Binomial</button>
+          <button type="button" class="nav-link" data-route="poisson">Poisson</button>
+          <button type="button" class="nav-link" data-route="geometric">Geometric</button>
+          <button type="button" class="nav-link" data-route="normal">Normal</button>
+          <button type="button" class="nav-link" data-route="exponential">Exponential</button>
+          <button type="button" class="nav-link" data-route="clt">CLT</button>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Home View -->
+    <section id="view-home" class="view active" aria-labelledby="home-heading">
+      <div class="card hero-card">
+        <h2 id="home-heading">Discrete Probability Distributions</h2>
+        <p class="lead">
+          An interactive web tool for exploring discrete and continuous probability distributions
+          and their real-world applications.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>1. Binomial Distribution</h3>
+            <span class="badge badge-ready">Available</span>
+          </div>
+          <p>
+            Models the number of successes in <em>n</em> independent Bernoulli trials,
+            each with success probability <em>p</em>.
+          </p>
+          <button type="button" class="btn btn-primary" data-route="binomial">
+            Open Binomial Module
+          </button>
+        </article>
+
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>2. Poisson Distribution</h3>
+            <span class="badge badge-ready">Available</span>
+          </div>
+          <p>
+            Models the number of events occurring within a fixed interval of time or space
+            at a constant average rate <em>&lambda;</em>.
+          </p>
+          <button type="button" class="btn btn-primary" data-route="poisson">
+            Open Poisson Module
+          </button>
+        </article>
+
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>3. Geometric Distribution</h3>
+            <span class="badge badge-ready">Available</span>
+          </div>
+          <p>
+            Models the number of Bernoulli trials needed to get the first success
+            with success probability <em>p</em>.
+          </p>
+          <button type="button" class="btn btn-primary" data-route="geometric">
+            Open Geometric Module
+          </button>
+        </article>
+      </div>
+
+      <h3 class="home-section-title">Continuous Probability Distributions: Industry Applications</h3>
+      <div class="grid-3">
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>1. Normal Distribution</h3>
+            <span class="badge badge-ready">Available</span>
+          </div>
+          <p>
+            <strong>Manufacturing Quality Control:</strong> Analyze shaft diameter tolerances,
+            specification limits, and expected defect rates using the Normal distribution.
+          </p>
+          <button type="button" class="btn btn-primary" data-route="normal">
+            Open Normal Module
+          </button>
+        </article>
+
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>2. Exponential Distribution</h3>
+            <span class="badge badge-ready">Available</span>
+          </div>
+          <p>
+            <strong>Cloud Request Inter-arrival Time:</strong> Model time between incoming Poisson
+            cloud requests, survival probabilities, and the memoryless property.
+          </button>
+          <button type="button" class="btn btn-primary" data-route="exponential">
+            Open Exponential Module
+          </button>
+        </article>
+
+        <article class="card module-card">
+          <div class="module-header">
+            <h3>3. Central Limit Theorem</h3>
+            <span class="badge badge-ready">Available</span>
+          </div>
+          <p>
+            <strong>Warehouse Processing Time:</strong> Explore how sample means converge to a
+            Normal distribution as batch size <em>n</em> grows.
+          </p>
+          <button type="button" class="btn btn-primary" data-route="clt">
+            Open CLT Module
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Binomial View -->
+    <section id="view-binomial" class="view" aria-labelledby="binomial-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="binomial-heading">Binomial Distribution</h2>
+          <p class="subtitle">
+            X ~ Binomial(n, p) &mdash; Probability Mass Function:
+            <code>P(X = k) = C(n, k) &middot; p^k &middot; (1 - p)^(n - k)</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="binomial-layout">
+        <aside class="card controls-card">
+          <h3>Parameters</h3>
+
+          <div class="selected-params" aria-live="polite">
+            <span>Selected:</span>
+            <strong class="mono">n = <span id="display-n">20</span></strong>
+            <strong class="mono">p = <span id="display-p">0.35</span></strong>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="binom-n">Number of trials (<em>n</em>)</label>
+              <input type="number" id="binom-n-num" min="1" max="100" step="1" value="20" aria-label="Number of trials n">
+            </div>
+            <input type="range" id="binom-n" min="1" max="100" step="1" value="20">
+            <small class="hint">Positive integer (1 to 100)</small>
+            <small id="binom-n-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="binom-p">Probability of success (<em>p</em>)</label>
+              <input type="number" id="binom-p-num" min="0" max="1" step="0.01" value="0.35" aria-label="Probability of success p">
+            </div>
+            <input type="range" id="binom-p" min="0" max="1" step="0.01" value="0.35">
+            <small class="hint">Value between 0 and 1</small>
+            <small id="binom-p-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="binom-k">Target successes (<em>k</em>)</label>
+              <input type="number" id="binom-k-num" min="0" max="20" step="1" value="7" aria-label="Target successes k">
+            </div>
+            <input type="range" id="binom-k" min="0" max="20" step="1" value="7">
+            <small class="hint">Integer from 0 to <em>n</em> (0 &le; k &le; n)</small>
+            <small id="binom-k-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="stats-divider"></div>
+
+          <h3>Probabilities at k = <span id="selected-k-label">7</span></h3>
+          <dl class="stats-list">
+            <div class="stat-item">
+              <dt>P(X = k)</dt>
+              <dd id="prob-eq" class="mono highlight-val">0.1844</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &le; k)</dt>
+              <dd id="prob-le" class="mono">0.6010</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &ge; k)</dt>
+              <dd id="prob-ge" class="mono">0.5834</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="binomial-main">
+          <div class="stat-cards-grid" aria-label="Binomial distribution statistics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Mean</span>
+              <strong id="stat-mean" class="stat-card-value mono">7</strong>
+              <span class="stat-card-formula">np</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Variance</span>
+              <strong id="stat-var" class="stat-card-value mono">4.55</strong>
+              <span class="stat-card-formula">np(1 &minus; p)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Std. Deviation</span>
+              <strong id="stat-std" class="stat-card-value mono">2.1331</strong>
+              <span class="stat-card-formula">&radic;(np(1 &minus; p))</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Second Moment E[X&sup2;]</span>
+              <strong id="stat-moment2" class="stat-card-value mono">53.55</strong>
+              <span class="stat-card-formula">Variance + Mean&sup2;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Skewness</span>
+              <strong id="stat-skew" class="stat-card-value mono">0.1406</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1 &minus; 2p</span><span class="den">&radic;(np(1 &minus; p))</span></span></span>
+            </div>
+          </div>
+
+          <div class="card pmf-calc-card" aria-live="polite">
+            <div class="pmf-calc-header">
+              <div>
+                <h3>PMF Calculator</h3>
+                <p class="pmf-formula">
+                  <span class="math-formula">P(X = k) = C(n, k) &middot; p<sup>k</sup> &middot; (1 &minus; p)<sup>n &minus; k</sup></span>
+                </p>
+              </div>
+              <div class="pmf-result-box">
+                <span class="pmf-result-label mono">P(X = <span id="pmf-k-label">7</span>)</span>
+                <strong id="pmf-result-val" class="pmf-result-val mono">0.184401</strong>
+              </div>
+            </div>
+            <p id="pmf-substituted" class="pmf-substituted mono">
+              P(X = 7) = C(20, 7) &middot; (0.35)^7 &middot; (0.65)^13
+            </p>
+            <p id="pmf-meaning" class="pmf-meaning">
+              This is the probability of getting exactly 7 successes in 20 independent trials when each trial has a 0.35 probability of success.
+            </p>
+          </div>
+
+          <div class="card cdf-calc-card" aria-live="polite">
+            <div class="pmf-calc-header">
+              <div>
+                <h3>CDF Calculator</h3>
+                <p class="pmf-formula">
+                  <code>P(X &gt; k) = 1 - P(X &le; k)</code>
+                </p>
+              </div>
+              <div class="cdf-results-group">
+                <div class="pmf-result-box">
+                  <span class="pmf-result-label mono">P(X &le; <span id="cdf-k-label">7</span>)</span>
+                  <strong id="cdf-le-val" class="pmf-result-val mono">0.601031</strong>
+                </div>
+                <div class="pmf-result-box cdf-gt-box">
+                  <span class="pmf-result-label mono">P(X &gt; <span id="cdf-gt-k-label">7</span>)</span>
+                  <strong id="cdf-gt-val" class="pmf-result-val mono">0.398969</strong>
+                </div>
+              </div>
+            </div>
+            <p class="pmf-meaning">
+              P(X &le; k) means the probability of getting k or fewer successes.
+            </p>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Probability Mass Function (PMF)</h3>
+              <span id="chart-hover-info" class="chart-readout mono">X = 7, P(X=7) = 0.184401</span>
+            </div>
+            <div class="chart-wrapper">
+              <div id="chart-tooltip" class="chart-tooltip mono" hidden></div>
+              <svg id="binomial-chart" viewBox="0 0 720 400" role="img" aria-label="Binomial Distribution PMF Bar Chart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poisson View -->
+    <section id="view-poisson" class="view" aria-labelledby="poisson-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="poisson-heading">Poisson Distribution</h2>
+          <p class="subtitle">
+            X ~ Poisson(&lambda;) &mdash; Probability Mass Function:
+            <span class="math-formula">
+              P(X = k) = <span class="frac"><span class="num">e<sup>&minus;&lambda;</sup> &middot; &lambda;<sup>k</sup></span><span class="den">k!</span></span>
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="binomial-layout">
+        <aside class="card controls-card">
+          <h3>Parameters</h3>
+
+          <div class="selected-params" aria-live="polite">
+            <span>Selected:</span>
+            <strong class="mono">&lambda; = <span id="pois-display-lambda">4.0</span></strong>
+            <strong class="mono">k = <span id="pois-display-k">4</span></strong>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="pois-lambda">Average rate (<em>&lambda;</em>)</label>
+              <input type="number" id="pois-lambda-num" min="0.1" max="50" step="0.1" value="4" aria-label="Average rate lambda">
+            </div>
+            <input type="range" id="pois-lambda" min="0.1" max="30" step="0.1" value="4">
+            <small class="hint">Positive rate (&lambda; &gt; 0)</small>
+            <small id="pois-lambda-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="pois-k">Target event count (<em>k</em>)</label>
+              <input type="number" id="pois-k-num" min="0" max="100" step="1" value="4" aria-label="Target event count k">
+            </div>
+            <input type="range" id="pois-k" min="0" max="30" step="1" value="4">
+            <small class="hint">Non-negative integer (k &ge; 0)</small>
+            <small id="pois-k-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="stats-divider"></div>
+
+          <h3>Probabilities at k = <span id="pois-selected-k-label">4</span></h3>
+          <dl class="stats-list">
+            <div class="stat-item">
+              <dt>P(X = k)</dt>
+              <dd id="pois-prob-eq" class="mono highlight-val">0.1954</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &le; k)</dt>
+              <dd id="pois-prob-le" class="mono">0.6288</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &gt; k)</dt>
+              <dd id="pois-prob-gt" class="mono">0.3712</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="binomial-main">
+          <div class="stat-cards-grid" aria-label="Poisson distribution statistics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Mean</span>
+              <strong id="pois-stat-mean" class="stat-card-value mono">4</strong>
+              <span class="stat-card-formula">&lambda;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Variance</span>
+              <strong id="pois-stat-var" class="stat-card-value mono">4</strong>
+              <span class="stat-card-formula">&lambda;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Std. Deviation</span>
+              <strong id="pois-stat-std" class="stat-card-value mono">2</strong>
+              <span class="stat-card-formula">&radic;&lambda;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Second Moment E[X&sup2;]</span>
+              <strong id="pois-stat-moment2" class="stat-card-value mono">20</strong>
+              <span class="stat-card-formula">&lambda; + &lambda;&sup2;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Skewness</span>
+              <strong id="pois-stat-skew" class="stat-card-value mono">0.5</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1</span><span class="den">&radic;&lambda;</span></span></span>
+            </div>
+          </div>
+
+          <div class="card pmf-calc-card" aria-live="polite">
+            <div class="pmf-calc-header">
+              <div>
+                <h3>PMF &amp; CDF Calculator</h3>
+                <p class="pmf-formula">
+                  <span class="math-formula">P(X = k) = <span class="frac"><span class="num">e<sup>&minus;&lambda;</sup> &middot; &lambda;<sup>k</sup></span><span class="den">k!</span></span></span>
+                </p>
+              </div>
+              <div class="cdf-results-group">
+                <div class="pmf-result-box">
+                  <span class="pmf-result-label mono">P(X = <span id="pois-pmf-k-label">4</span>)</span>
+                  <strong id="pois-pmf-result-val" class="pmf-result-val mono">0.195367</strong>
+                </div>
+                <div class="pmf-result-box cdf-gt-box">
+                  <span class="pmf-result-label mono">P(X &le; <span id="pois-cdf-k-label">4</span>)</span>
+                  <strong id="pois-cdf-le-val" class="pmf-result-val mono">0.628837</strong>
+                </div>
+              </div>
+            </div>
+            <p id="pois-pmf-substituted" class="pmf-substituted mono"></p>
+            <p id="pois-pmf-meaning" class="pmf-meaning"></p>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Poisson Probability Mass Function (PMF)</h3>
+              <span id="pois-chart-hover-info" class="chart-readout mono">X = 4, P(X=4) = 0.195367</span>
+            </div>
+            <div class="chart-wrapper" id="pois-chart-wrapper">
+              <div id="pois-chart-tooltip" class="chart-tooltip mono" hidden></div>
+              <svg id="poisson-chart" viewBox="0 0 720 400" role="img" aria-label="Poisson Distribution PMF Bar Chart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geometric View -->
+    <section id="view-geometric" class="view" aria-labelledby="geometric-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="geometric-heading">Geometric Distribution</h2>
+          <p class="subtitle">
+            X ~ Geometric(p) &mdash; Probability Mass Function:
+            <span class="math-formula">P(X = k) = (1 &minus; p)<sup>k &minus; 1</sup> &middot; p</span> for <code>k = 1, 2, 3, ...</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="binomial-layout">
+        <aside class="card controls-card">
+          <h3>Parameters</h3>
+
+          <div class="selected-params" aria-live="polite">
+            <span>Selected:</span>
+            <strong class="mono">p = <span id="geom-display-p">0.30</span></strong>
+            <strong class="mono">k = <span id="geom-display-k">3</span></strong>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="geom-p">Success probability (<em>p</em>)</label>
+              <input type="number" id="geom-p-num" min="0.01" max="1" step="0.01" value="0.30" aria-label="Success probability p">
+            </div>
+            <input type="range" id="geom-p" min="0.01" max="1" step="0.01" value="0.30">
+            <small class="hint">Value in (0, 1]</small>
+            <small id="geom-p-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="geom-k">Trial of first success (<em>k</em>)</label>
+              <input type="number" id="geom-k-num" min="1" max="100" step="1" value="3" aria-label="Trial of first success k">
+            </div>
+            <input type="range" id="geom-k" min="1" max="30" step="1" value="3">
+            <small class="hint">Positive integer (k &ge; 1)</small>
+            <small id="geom-k-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="stats-divider"></div>
+
+          <h3>Probabilities at k = <span id="geom-selected-k-label">3</span></h3>
+          <dl class="stats-list">
+            <div class="stat-item">
+              <dt>P(X = k)</dt>
+              <dd id="geom-prob-eq" class="mono highlight-val">0.1470</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &le; k)</dt>
+              <dd id="geom-prob-le" class="mono">0.6570</dd>
+            </div>
+            <div class="stat-item">
+              <dt>P(X &gt; k)</dt>
+              <dd id="geom-prob-gt" class="mono">0.3430</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="binomial-main">
+          <div class="stat-cards-grid" aria-label="Geometric distribution statistics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Mean</span>
+              <strong id="geom-stat-mean" class="stat-card-value mono">3.3333</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1</span><span class="den">p</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Variance</span>
+              <strong id="geom-stat-var" class="stat-card-value mono">7.7778</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1 &minus; p</span><span class="den">p&sup2;</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Std. Deviation</span>
+              <strong id="geom-stat-std" class="stat-card-value mono">2.7889</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">&radic;(1 &minus; p)</span><span class="den">p</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Second Moment E[X&sup2;]</span>
+              <strong id="geom-stat-moment2" class="stat-card-value mono">18.8889</strong>
+              <span class="stat-card-formula">Variance + Mean&sup2;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Skewness</span>
+              <strong id="geom-stat-skew" class="stat-card-value mono">2.0319</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">2 &minus; p</span><span class="den">&radic;(1 &minus; p)</span></span></span>
+            </div>
+          </div>
+
+          <div class="card pmf-calc-card" aria-live="polite">
+            <div class="pmf-calc-header">
+              <div>
+                <h3>PMF &amp; CDF Calculator</h3>
+                <p class="pmf-formula">
+                  <span class="math-formula">P(X = k) = (1 &minus; p)<sup>k &minus; 1</sup> &middot; p</span>
+                </p>
+              </div>
+              <div class="cdf-results-group">
+                <div class="pmf-result-box">
+                  <span class="pmf-result-label mono">P(X = <span id="geom-pmf-k-label">3</span>)</span>
+                  <strong id="geom-pmf-result-val" class="pmf-result-val mono">0.147000</strong>
+                </div>
+                <div class="pmf-result-box cdf-gt-box">
+                  <span class="pmf-result-label mono">P(X &gt; <span id="geom-cdf-k-label">3</span>)</span>
+                  <strong id="geom-cdf-gt-val" class="pmf-result-val mono">0.343000</strong>
+                </div>
+              </div>
+            </div>
+            <p id="geom-pmf-substituted" class="pmf-substituted mono"></p>
+            <p id="geom-pmf-meaning" class="pmf-meaning"></p>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Geometric Probability Mass Function (PMF)</h3>
+              <span id="geom-chart-hover-info" class="chart-readout mono">X = 3, P(X=3) = 0.147000</span>
+            </div>
+            <div class="chart-wrapper" id="geom-chart-wrapper">
+              <div id="geom-chart-tooltip" class="chart-tooltip mono" hidden></div>
+              <svg id="geometric-chart" viewBox="0 0 720 400" role="img" aria-label="Geometric Distribution PMF Bar Chart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Normal Distribution View -->
+    <section id="view-normal" class="view" aria-labelledby="normal-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="normal-heading">Normal Distribution &mdash; Manufacturing Quality Control</h2>
+          <p class="subtitle">
+            X ~ N(&mu;, &sigma;&sup2;) &mdash; Probability Density Function:
+            <span class="math-formula">
+              f(x) = <span class="frac"><span class="num">1</span><span class="den">&sigma;&radic;(2&pi;)</span></span> &middot; exp(&minus;<span class="frac"><span class="num">(x &minus; &mu;)&sup2;</span><span class="den">2&sigma;&sup2;</span></span>)
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="card problem-banner">
+        <strong>Industry Problem Statement:</strong> A precision machining line produces steel shafts with a target diameter of
+        <strong>10 mm</strong> (mean &mu; = 10 mm, standard deviation &sigma; = 0.05 mm). Shafts are acceptable only if their
+        diameter falls between the Lower Specification Limit (<strong>9.90 mm</strong>) and Upper Specification Limit (<strong>10.10 mm</strong>).
+      </div>
+
+      <div class="binomial-layout">
+        <aside class="card controls-card">
+          <h3>Input Parameters</h3>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="norm-mu">Mean diameter (&mu;, mm)</label>
+              <input type="number" id="norm-mu" step="0.01" value="10.00">
+            </div>
+            <small class="hint">Target process mean in millimeters</small>
+            <small id="norm-mu-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="norm-sigma">Std. deviation (&sigma;, mm)</label>
+              <input type="number" id="norm-sigma" min="0.001" step="0.01" value="0.05">
+            </div>
+            <small class="hint">Must be positive (&sigma; &gt; 0)</small>
+            <small id="norm-sigma-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="norm-lsl">Lower limit (LSL, mm)</label>
+              <input type="number" id="norm-lsl" step="0.01" value="9.90">
+            </div>
+            <small class="hint">Must be less than upper limit</small>
+            <small id="norm-lsl-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="norm-usl">Upper limit (USL, mm)</label>
+              <input type="number" id="norm-usl" step="0.01" value="10.10">
+            </div>
+            <small class="hint">Must be greater than lower limit</small>
+            <small id="norm-usl-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="norm-x">Selected diameter (<em>x</em>, mm)</label>
+              <input type="number" id="norm-x" step="0.01" value="10.00">
+            </div>
+            <small class="hint">Diameter at which to evaluate density f(x)</small>
+            <small id="norm-x-error" class="error-msg" role="alert" hidden></small>
+          </div>
+        </aside>
+
+        <div class="binomial-main">
+          <div class="stat-cards-grid" aria-label="Normal distribution quality control metrics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Density at x = <span id="norm-x-label">10.00</span> mm</span>
+              <strong id="norm-pdf-val" class="stat-card-value mono">7.9788 mm&sup1;</strong>
+              <span class="stat-card-formula">f(x)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Acceptable P(LSL &le; X &le; USL)</span>
+              <strong id="norm-accept-val" class="stat-card-value mono">0.9545 (95.45%)</strong>
+              <span class="stat-card-formula">&Phi;(z_USL) &minus; &Phi;(z_LSL)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Below LSL P(X &lt; LSL)</span>
+              <strong id="norm-below-val" class="stat-card-value mono">0.0228 (2.28%)</strong>
+              <span class="stat-card-formula">&Phi;<span class="frac"><span class="num">LSL &minus; &mu;</span><span class="den">&sigma;</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Above USL P(X &gt; USL)</span>
+              <strong id="norm-above-val" class="stat-card-value mono">0.0228 (2.28%)</strong>
+              <span class="stat-card-formula">1 &minus; &Phi;<span class="frac"><span class="num">USL &minus; &mu;</span><span class="den">&sigma;</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Expected Defective</span>
+              <strong id="norm-defect-val" class="stat-card-value mono">4.55%</strong>
+              <span class="stat-card-formula">[P(X&lt;LSL) + P(X&gt;USL)] &times; 100%</span>
+            </div>
+          </div>
+
+          <div class="card interpretation-card" aria-live="polite">
+            <h3>Quality-Control Interpretation</h3>
+            <p id="norm-interpretation" class="pmf-meaning"></p>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Normal Density Curve &amp; Specification Regions</h3>
+              <div class="chart-legend">
+                <span><i class="legend-swatch swatch-below"></i>Below LSL</span>
+                <span><i class="legend-swatch swatch-accept"></i>Acceptable [LSL, USL]</span>
+                <span><i class="legend-swatch swatch-above"></i>Above USL</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <svg id="normal-chart" viewBox="0 0 720 380" role="img" aria-label="Normal Distribution Density Curve"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exponential Distribution View -->
+    <section id="view-exponential" class="view" aria-labelledby="exp-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="exp-heading">Exponential Distribution &mdash; Cloud Request Inter-arrival Time</h2>
+          <p class="subtitle">
+            T ~ Exp(&lambda;) &mdash; Probability Density Function:
+            <code>f(t) = &lambda; &middot; exp(-&lambda;t)</code> for <code>t &ge; 0</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="card problem-banner">
+        <strong>Industry Problem Statement:</strong> Incoming API requests to a cloud microservice follow a
+        <strong>constant-rate Poisson arrival process</strong> with an illustrative rate of <strong>&lambda; = 12 requests/minute</strong>
+        (0.20 requests/second). The Exponential distribution models the <em>inter-arrival time</em> between consecutive requests
+        (this is <strong>not</strong> server response time).
+      </div>
+
+      <div class="binomial-layout">
+        <aside class="card controls-card">
+          <h3>Input Parameters</h3>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="exp-lambda">Arrival rate (&lambda;, req/min)</label>
+              <input type="number" id="exp-lambda" min="0.1" step="0.5" value="12">
+            </div>
+            <small class="hint">Positive constant Poisson rate (&lambda; &gt; 0)</small>
+            <small id="exp-lambda-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="exp-t1">Time threshold <em>t</em> / <em>t&#8321;</em> (seconds)</label>
+              <input type="number" id="exp-t1" min="0" step="0.5" value="5">
+            </div>
+            <small class="hint">Non-negative time in seconds (t &ge; 0)</small>
+            <small id="exp-t1-error" class="error-msg" role="alert" hidden></small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="exp-t2">Second threshold <em>t&#8322;</em> (seconds)</label>
+              <input type="number" id="exp-t2" min="0" step="0.5" value="10">
+            </div>
+            <small class="hint">For conditional probability: must satisfy t&#8322; &ge; t&#8321;</small>
+            <small id="exp-t2-error" class="error-msg" role="alert" hidden></small>
+          </div>
+        </aside>
+
+        <div class="binomial-main">
+          <div class="stat-cards-grid" aria-label="Exponential distribution metrics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Mean Inter-arrival</span>
+              <strong id="exp-mean-val" class="stat-card-value mono">5.00 s</strong>
+              <span id="exp-mean-min" class="stat-card-formula">0.0833 min (<span class="frac"><span class="num">1</span><span class="den">&lambda;</span></span>)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Variance</span>
+              <strong id="exp-var-val" class="stat-card-value mono">25.00 s&sup2;</strong>
+              <span id="exp-var-min" class="stat-card-formula">0.0069 min&sup2; (<span class="frac"><span class="num">1</span><span class="den">&lambda;&sup2;</span></span>)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">P(T &le; <span id="exp-t1-label-a">5</span> s)</span>
+              <strong id="exp-cdf-val" class="stat-card-value mono">0.6321</strong>
+              <span class="stat-card-formula">1 &minus; exp(&minus;&lambda;t)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">P(T &gt; <span id="exp-t1-label-b">5</span> s)</span>
+              <strong id="exp-surv-val" class="stat-card-value mono">0.3679</strong>
+              <span class="stat-card-formula">exp(&minus;&lambda;t)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">P(T &gt; t&#8322; | T &gt; t&#8321;)</span>
+              <strong id="exp-cond-val" class="stat-card-value mono">0.3679</strong>
+              <span class="stat-card-formula">exp(&minus;&lambda;(t&#8322; &minus; t&#8321;))</span>
+            </div>
+          </div>
+
+          <div class="card interpretation-card" aria-live="polite">
+            <h3>Memoryless Property &amp; Interpretation</h3>
+            <p id="exp-interpretation" class="pmf-meaning"></p>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Exponential Probability Density Curve</h3>
+              <div class="chart-legend">
+                <span><i class="legend-swatch swatch-accept"></i>P(T &le; t)</span>
+                <span><i class="legend-swatch swatch-below"></i>P(T &gt; t)</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <svg id="exponential-chart" viewBox="0 0 720 380" role="img" aria-label="Exponential Distribution Density Curve"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Central Limit Theorem View -->
+    <section id="view-clt" class="view" aria-labelledby="clt-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="clt-heading">Central Limit Theorem &mdash; Warehouse Processing Time</h2>
+          <p class="subtitle">
+            Sample Mean Distribution:
+            <span class="math-formula">
+              X&#772; ~ N(&mu;, <span class="frac"><span class="num">&sigma;&sup2;</span><span class="den">n</span></span>), &nbsp; SE = <span class="frac"><span class="num">&sigma;</span><span class="den">&radic;n</span></span>
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="card problem-banner">
+        <strong>Industry Problem Statement:</strong> A fulfillment warehouse tracks individual order picking times with population
+        mean <strong>&mu; = 15 min</strong> and standard deviation <strong>&sigma; = 5 min</strong>. Even if individual order times are
+        skewed, the Central Limit Theorem states that the average processing time of a batch of <em>n</em> orders follows an
+        approximately Normal distribution for large <em>n</em>.
+      </div>
+
+      <div class="binomial-layout">
+        <aside class="card controls-card">
+          <h3>Input Parameters</h3>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="clt-mu">Population mean (&mu;, min)</label>
+              <input type="number" id="clt-mu" step="0.5" value="15">
+            </div>
+            <small class="hint">Mean order picking time in minutes</small>
+            <small id="clt-mu-error" class="error-msg" role="alert" hidden></small>
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="clt-sigma">Population std. dev. (&sigma;, min)</label>
+              <input type="number" id="clt-sigma" min="0.1" step="0.5" value="5">
+            </div>
+            <small class="hint">Must be positive (&sigma; &gt; 0)</small>
+            <small id="clt-sigma-error" class="error-msg" role="alert" hidden></small>
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="clt-n">Batch sample size (<em>n</em>)</label>
+              <input type="number" id="clt-n" min="1" max="500" step="1" value="30">
+            </div>
+            <small class="hint">Integer &ge; 1 (CLT holds well for n &ge; 30)</small>
+            <small id="clt-n-error" class="error-msg" role="alert" hidden></small>
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="clt-xbar">Target batch mean (x&#772;, min)</label>
+              <input type="number" id="clt-xbar" step="0.25" value="16">
+            </div>
+            <small class="hint">Threshold for evaluating P(X&#772; &le; x&#772;) and P(X&#772; &gt; x&#772;)</small>
+            <small id="clt-xbar-error" class="error-msg" role="alert" hidden></small>
+          </div>
+        </aside>
+
+        <div class="binomial-main">
+          <div class="stat-cards-grid" aria-label="CLT sampling distribution metrics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Mean of X&#772;</span>
+              <strong id="clt-mean-val" class="stat-card-value mono">15.00 min</strong>
+              <span class="stat-card-formula">&mu;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Standard Error</span>
+              <strong id="clt-se-val" class="stat-card-value mono">0.9129 min</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">&sigma;</span><span class="den">&radic;n</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Z-score at x&#772;</span>
+              <strong id="clt-z-val" class="stat-card-value mono">1.0954</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">x&#772; &minus; &mu;</span><span class="den">SE</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">P(X&#772; &le; <span id="clt-xbar-label-a">16.00</span> min)</span>
+              <strong id="clt-cdf-val" class="stat-card-value mono">0.8633</strong>
+              <span class="stat-card-formula">&Phi;(Z)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">P(X&#772; &gt; <span id="clt-xbar-label-b">16.00</span> min)</span>
+              <strong id="clt-gt-val" class="stat-card-value mono">0.1367</strong>
+              <span class="stat-card-formula">1 &minus; &Phi;(Z)</span>
+            </div>
+          </div>
+
+          <div class="card interpretation-card" aria-live="polite">
+            <h3>Warehouse Processing Interpretation</h3>
+            <p id="clt-interpretation" class="pmf-meaning"></p>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Sampling Distribution of Batch Mean X&#772;</h3>
+              <div class="chart-legend">
+                <span><i class="legend-swatch swatch-accept"></i>P(X&#772; &le; x&#772;)</span>
+                <span><i class="legend-swatch swatch-above"></i>P(X&#772; &gt; x&#772;)</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <svg id="clt-chart" viewBox="0 0 720 380" role="img" aria-label="CLT Sampling Distribution Curve"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

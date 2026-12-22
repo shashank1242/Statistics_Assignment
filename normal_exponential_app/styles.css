@@ -1,0 +1,719 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --border: #dce2ec;
+  --text: #1b2432;
+  --text-muted: #5a667a;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #dbeafe;
+  --accent: #0f766e;
+  --bar-default: #93c5fd;
+  --bar-selected: #2563eb;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.18);
+  --accent: #2dd4bf;
+  --bar-default: #60a5fa;
+  --bar-selected: #2563eb;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-tag {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.main-nav {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.nav-link.active {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Main Content */
+.main-content {
+  padding-top: 1.75rem;
+  padding-bottom: 3rem;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  margin-bottom: 1.5rem;
+}
+
+.hero-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 68ch;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.module-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.module-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-ready {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-pending {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  align-self: flex-start;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg);
+}
+
+/* Binomial Module */
+.section-header {
+  margin-bottom: 1.25rem;
+}
+
+.section-header h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.subtitle code {
+  background-color: #eef2f7;
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  font-size: 0.9em;
+  color: var(--text);
+}
+
+.binomial-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .binomial-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.controls-card h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+}
+
+.control-group {
+  margin-bottom: 1rem;
+}
+
+.control-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.control-label-row label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.control-label-row input[type="number"] {
+  width: 78px;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: right;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.hint {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 0.15rem;
+}
+
+.selected-params {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.error-msg {
+  display: block;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.control-label-row input[type="number"].input-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.stats-divider {
+  border-top: 1px solid var(--border);
+  margin: 1.1rem 0;
+}
+
+.stats-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+
+.stat-item dt {
+  color: var(--text-muted);
+}
+
+.stat-item dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.highlight-val {
+  color: var(--primary);
+}
+
+/* Binomial Main & Stat Cards */
+.binomial-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.85rem;
+}
+
+.stat-card {
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-card-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-card-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stat-card-formula {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* PMF & CDF Calculator Cards */
+.pmf-calc-card,
+.cdf-calc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cdf-results-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.cdf-gt-box {
+  background-color: #eef2f7;
+  color: var(--text);
+}
+
+.pmf-calc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pmf-calc-header h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.pmf-formula {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.pmf-formula code {
+  background-color: #eef2f7;
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  color: var(--text);
+}
+
+.pmf-result-box {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+}
+
+.pmf-result-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pmf-result-val {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.pmf-substituted {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pmf-meaning {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+/* Chart */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.chart-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.chart-readout {
+  font-size: 0.85rem;
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  white-space: pre-line;
+  z-index: 5;
+}
+
+#binomial-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-bar {
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.chart-bar:hover {
+  opacity: 0.85;
+}
+
+/* Placeholder Views */
+.placeholder-card {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.placeholder-card h2 {
+  margin: 0;
+}
+
+.placeholder-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Continuous Distributions & Shared Additions */
+.home-section-title {
+  margin: 2rem 0 0.9rem;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.problem-banner {
+  margin-bottom: 1.25rem;
+  background-color: #f8fafc;
+  border-left: 4px solid var(--primary);
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.interpretation-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.swatch-accept {
+  background-color: #34d399;
+}
+
+.swatch-below {
+  background-color: #f87171;
+}
+
+.swatch-above {
+  background-color: #fb923c;
+}
+
+#normal-chart,
+#exponential-chart,
+#poisson-chart,
+#geometric-chart,
+#clt-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.theme-toggle {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg);
+  border-color: var(--primary);
+}
+
+/* Stacked Fractions & Readable Math Formulas */
+.math-formula,
+.subtitle code,
+.pmf-formula code {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: #eef2f7;
+  color: var(--text);
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.2rem;
+  font-size: 0.88em;
+  line-height: 1.15;
+}
+
+.frac .num {
+  padding: 0 0.25rem 0.1rem;
+  border-bottom: 1.5px solid currentColor;
+  text-align: center;
+}
+
+.frac .den {
+  padding: 0.1rem 0.25rem 0;
+  text-align: center;
+}
+
+.stat-card-formula {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 0.85rem;
+}
+
+[data-theme="dark"] .problem-banner,
+[data-theme="dark"] .stat-item,
+[data-theme="dark"] .selected-params,
+[data-theme="dark"] .pmf-result-box,
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] .subtitle code,
+[data-theme="dark"] .pmf-formula code,
+[data-theme="dark"] .math-formula,
+[data-theme="dark"] code {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-color: var(--border);
+}
