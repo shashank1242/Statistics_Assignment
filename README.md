@@ -15,7 +15,7 @@ eight programs, five case studies, an interactive web app and the lab report.
 |---|---|---|
 | 1 | Probability, conditional probability and Bayes' Theorem | [probability_and_bayes_theorem.ipynb](notebooks/probability_and_bayes_theorem.ipynb) |
 | 2 | Binomial, Poisson and Geometric distributions | [discrete_probability_distributions.ipynb](notebooks/discrete_probability_distributions.ipynb) and the web app |
-| 3 | Normal and Exponential distributions, Central Limit Theorem | Web app: [continuous.js](js/continuous.js), [cont-pages.js](js/cont-pages.js) |
+| 3 | Normal and Exponential distributions, Central Limit Theorem | [continuous_probability_distributions.ipynb](notebooks/continuous_probability_distributions.ipynb) and the web app: [continuous.js](js/continuous.js), [cont-pages.js](js/cont-pages.js) |
 | 4 | Curve fitting by least squares | [least_squares_curve_fitting.ipynb](notebooks/least_squares_curve_fitting.ipynb) |
 | 5 | Correlation and regression | [correlation_and_regression.ipynb](notebooks/correlation_and_regression.ipynb) |
 | 6 | Sampling distributions, Z-test and confidence intervals | [sampling_z_test_confidence_intervals.ipynb](notebooks/sampling_z_test_confidence_intervals.ipynb) |
